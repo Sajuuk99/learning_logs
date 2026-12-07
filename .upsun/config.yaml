@@ -7,6 +7,8 @@ applications:
       build: |
         set -ex
         pip install -r requirements.txt
+      deploy: |
+          python manage.py migrate
     web:
       commands:
         start: gunicorn learning_log.wsgi:application --bind 0.0.0.0:$PORT
@@ -14,8 +16,8 @@ applications:
         /:
           passthru: true
     relationships:
-      database: {}
-
+      database: 
+      
 services:
   database:
     type: postgresql:18
