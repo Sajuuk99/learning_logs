@@ -1,0 +1,26 @@
+applications:
+  learning_log:
+    type: python:3.14
+    build:
+      flavor: none
+    hooks:
+      build: |
+        set -ex
+        pip install -r requirements.txt
+    web:
+      commands:
+        start: gunicorn learning_log.wsgi:application --bind 0.0.0.0:$PORT
+      locations:
+        /:
+          passthru: true
+    relationships:
+      database: {}
+
+services:
+  database:
+    type: postgresql:18
+
+routes:
+  https://{default}/:
+    type: upstream
+    upstream: learning_log:http
