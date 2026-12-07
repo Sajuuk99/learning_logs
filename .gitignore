@@ -1,0 +1,14 @@
+# Vitrual Environment
+ll_env/
+
+# Python
+__pycache__/
+
+# Environment/secrets
+.env/
+
+# VS Code
+.vscode/
+
+# dbslite
+db.sqlite3

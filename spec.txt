@@ -1,0 +1,15 @@
+Spec
+
+Web app called "Learning Log"
+-- allows users to log the topics they're interesting in / make jounral entries
+
+Learning Log home page:
+-- decribes the site and invites users to register or log in
+
+Learning Log (logged on):
+- user can:
+-- create new topics
+-- add new entries
+-- read / edit exisiting entries
+
+SuperUser Account == ll_jinx
